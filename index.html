@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nova Weather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="theme-dark">
+    <div class="background-sphere sphere-one"></div>
+    <div class="background-sphere sphere-two"></div>
+
+    <div class="app-shell">
+      <header class="glass-card topbar">
+        <div class="brand-block">
+          <div class="brand-icon">☁</div>
+          <div>
+            <p class="eyebrow">Live Forecast</p>
+            <h1>Nova Weather</h1>
+          </div>
+        </div>
+
+        <form id="searchForm" class="search-form">
+          <input id="cityInput" type="text" placeholder="Search for a city..." aria-label="Search city" />
+          <button type="submit" class="primary-btn">Search</button>
+        </form>
+
+        <div class="toolbar">
+          <button id="locationBtn" class="icon-btn" type="button">📍 Locate</button>
+          <button id="unitToggle" class="icon-btn" type="button">°C</button>
+          <button id="themeToggle" class="icon-btn" type="button">🌙</button>
+          <label for="bgSelect" class="visually-hidden">Background</label>
+          <select id="bgSelect" class="icon-btn" aria-label="Background selector">
+            <option value="auto">Auto</option>
+            <option value="sunny">Sunny</option>
+            <option value="cloudy">Cloudy</option>
+            <option value="rainy">Rain</option>
+            <option value="stormy">Storm</option>
+            <option value="snowy">Snow</option>
+            <option value="foggy">Fog</option>
+            <option value="night">Night</option>
+          </select>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <section class="glass-card hero-card">
+          <div class="hero-info">
+            <p class="eyebrow" id="heroBadge">Now</p>
+            <h2 id="cityName">Loading...</h2>
+            <p id="currentDateTime" class="subtle">--</p>
+
+            <div class="temperature-stack">
+              <div class="temperature-display">
+                <span id="temperature">--</span>
+                <span class="unit">°<span id="tempUnit">C</span></span>
+              </div>
+              <div id="weatherIcon" class="weather-icon large">☀️</div>
+            </div>
+
+            <div id="weatherCondition" class="condition-text">Fetching weather...</div>
+
+            <div class="hero-meta">
+              <div class="meta-pill">Feels like <strong id="feelsLike">--</strong></div>
+              <div class="meta-pill">Humidity <strong id="humidity">--</strong></div>
+              <div class="meta-pill">Wind <strong id="windSpeed">--</strong></div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button id="favoriteBtn" class="secondary-btn" type="button">♡ Favorite</button>
+            <div class="tip-card">
+              <p class="eyebrow">Today’s tip</p>
+              <p id="weatherTip">Preparing a tailored suggestion...</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-grid">
+          <article class="glass-card stat-card">
+            <p class="eyebrow">Pressure</p>
+            <h3 id="pressure">--</h3>
+            <span>hPa</span>
+          </article>
+          <article class="glass-card stat-card">
+            <p class="eyebrow">Visibility</p>
+            <h3 id="visibility">--</h3>
+            <span>km</span>
+          </article>
+          <article class="glass-card stat-card">
+            <p class="eyebrow">UV Index</p>
+            <h3 id="uvIndex">--</h3>
+            <span>Moderate</span>
+          </article>
+          <article class="glass-card stat-card">
+            <p class="eyebrow">Sunrise / Sunset</p>
+            <h3 id="sunTimes">-- / --</h3>
+            <span>Local time</span>
+          </article>
+        </section>
+
+        <section class="forecast-section glass-card">
+          <div class="section-header">
+            <div>
+              <p class="eyebrow">5-day outlook</p>
+              <h3>Forecast</h3>
+            </div>
+          </div>
+          <div id="forecastContainer" class="forecast-grid"></div>
+        </section>
+
+        <section class="bottom-grid">
+          <article class="glass-card list-card">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Recent searches</p>
+                <h3>History</h3>
+              </div>
+            </div>
+            <ul id="recentSearches" class="list"></ul>
+          </article>
+
+          <article class="glass-card list-card">
+            <div class="section-header">
+              <div>
+                <p class="eyebrow">Favorite cities</p>
+                <h3>Saved</h3>
+              </div>
+            </div>
+            <ul id="favoriteCities" class="list"></ul>
+          </article>
+        </section>
+      </main>
+
+      <div id="loadingOverlay" class="loading-overlay hidden" aria-hidden="true">
+        <div class="spinner"></div>
+        <p>Gathering weather data...</p>
+      </div>
+
+      <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
